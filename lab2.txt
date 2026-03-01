@@ -1,0 +1,383 @@
+user@user1:~/Desktop/code/devops_lab$ cd lab2
+
+user@user1:~/Desktop/code/devops_lab/lab2$ ls
+
+user@user1:~/Desktop/code/devops_lab/lab2$ touch one.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ touch two.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ touch three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ ls
+
+one.txt  three.txt  two.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ mkdir subFolder
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cd subFolder
+
+user@user1:~/Desktop/code/devops_lab/lab2/subFolder$ touch four.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2/subFolder$ cd ../
+
+user@user1:~/Desktop/code/devops_lab/lab2$ ls
+
+one.txt  subFolder  three.txt  two.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git init
+
+Initialized empty Git repository in /home/user/Desktop/code/devops_lab/lab2/.git/
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git status
+
+On branch main
+
+No commits yet
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        one.txt
+        subFolder/
+        three.txt
+        two.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add one.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add two.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git status
+
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   one.txt
+        new file:   two.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        subFolder/
+        three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git reset one.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git status
+
+On branch main
+
+No commits yet
+
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   two.txt
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        one.txt
+        subFolder/
+        three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "two.txt added "
+
+[main (root-commit) 1d8fcc7] two.txt added
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 two.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git log
+
+commit 1d8fcc7e31b4384cb98e9e4c95d59ee2b5a1d28b (HEAD -> main)
+Author: Kruthika-Thonta <kruthikathonta@gmail.com>
+Date:   Sun Mar 1 15:51:31 2026 +0530
+
+    two.txt added
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -am "committed all unstaged files "
+
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        one.txt
+        subFolder/
+        three.txt
+        twoo.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add .
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "All files are committed"
+
+[main 17b7229] All files are committed
+ 4 files changed, 0 insertions(+), 0 deletions(-)
+ create mode 100644 one.txt
+ create mode 100644 subFolder/four.txt
+ create mode 100644 three.txt
+ create mode 100644 twoo.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git status
+
+On branch main
+nothing to commit, working tree clean
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git log
+
+commit 17b72298e28cb77500b6b75dca3c0c2d626c2511 (HEAD -> main)
+Author: Kruthika-Thonta <kruthikathonta@gmail.com>
+Date:   Sun Mar 1 15:53:19 2026 +0530
+
+    All files are committed
+
+commit 1d8fcc7e31b4384cb98e9e4c95d59ee2b5a1d28b
+Author: Kruthika-Thonta <kruthikathonta@gmail.com>
+Date:   Sun Mar 1 15:51:31 2026 +0530
+
+    two.txt added
+
+user@user1:~/Desktop/code/devops_lab/lab2$ checkout -b edit_one
+
+checkout: command not found
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git checkout -b edit_one
+
+Switched to a new branch 'edit_one'
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git checkout edit_one
+
+Already on 'edit_one'
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add one.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat one.txt
+
+Hello you are in one.txt file
+
+this is modified by creating edit_one branch
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add one.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat one.txt
+
+Hello you are in one.txt file
+
+this is modified by creating edit_one branch
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "one.txt updated "
+
+[edit_one f07eaa3] one.txt updated
+ 1 file changed, 3 insertions(+)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git checkout main
+
+Switched to branch 'main'
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat one.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git merge edit_one
+
+Updating 17b7229..f07eaa3
+Fast-forward
+ one.txt | 3 +++
+ 1 file changed, 3 insertions(+)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat one.txt
+
+Hello you are in one.txt file
+
+this is modified by creating edit_one branch
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff main edit_one
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat>>two.txt
+
+Modifying two.txt in main branch
+^C
+user@user1:~/Desktop/code/devops_lab/lab2$ cat two.txt
+
+Modifying two.txt in main branch
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff
+
+diff --git a/two.txt b/two.txt
+index e69de29..b202943 100644
+--- a/two.txt
++++ b/two.txt
+@@ -0,0 +1 @@
++Modifying two.txt in main branch
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff main edit_one
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add two.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff --staged
+
+diff --git a/two.txt b/two.txt
+index e69de29..b202943 100644
+--- a/two.txt
++++ b/two.txt
+@@ -0,0 +1 @@
++Modifying two.txt in main branch
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "updatedd two.txt"
+
+[main 2baa468] updatedd two.txt
+ 1 file changed, 1 insertion(+)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff main edit_one
+
+diff --git a/two.txt b/two.txt
+index b202943..e69de29 100644
+--- a/two.txt
++++ b/two.txt
+@@ -1 +0,0 @@
+-Modifying two.txt in main branch
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git branch -d edit_one
+
+Deleted branch edit_one (was f07eaa3).
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git show 2baa468
+
+commit 2baa46885d06f6bad83c3b503f37e8f566d809b1 (HEAD -> main)
+Author: Kruthika-Thonta <kruthikathonta@gmail.com>
+Date:   Sun Mar 1 16:02:49 2026 +0530
+
+    updatedd two.txt
+
+diff --git a/two.txt b/two.txt
+index e69de29..b202943 100644
+--- a/two.txt
++++ b/two.txt
+@@ -0,0 +1 @@
++Modifying two.txt in main branch
+user@user1:~/Desktop/code/devops_lab/lab2$ git diff 2baa468 17b7229
+diff --git a/one.txt b/one.txt
+index b7d0d30..e69de29 100644
+--- a/one.txt
++++ b/one.txt
+@@ -1,3 +0,0 @@
+-Hello you are in one.txt file
+-
+-this is modified by creating edit_one branch
+diff --git a/two.txt b/two.txt
+index b202943..e69de29 100644
+--- a/two.txt
++++ b/two.txt
+@@ -1 +0,0 @@
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+
+this is three 
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "updated three.txt
+
+> "
+[main df2c68b] updated three.txt
+ 1 file changed, 1 insertion(+)
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+this is three 
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+this is three 
+
+
+I want to modify this now and restore the changes again
+ user@user1:~/Desktop/code/devops_lab/lab2$ git add three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "updating three.txt again "
+
+[main 38561a5] updating three.txt again
+ 1 file changed, 3 insertions(+)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git reset --hard
+
+HEAD is now at 38561a5 updating three.txt again
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+
+this is three 
+
+
+I want to modify this now and restore the changes again 
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git status
+
+On branch main
+nothing to commit, working tree clean
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git reset --soft HEAD~1
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git status
+
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+        modified:   three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git reset --hard HEAD~1
+
+HEAD is now at 2baa468 updatedd two.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git status
+
+On branch main
+nothing to commit, working tree clean
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git checkout -b edit_three
+
+Switched to a new branch 'edit_three'
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "updated three.txt"
+
+[edit_three b4385e7] updated three.txt
+ 1 file changed, 1 insertion(+)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git checkout main
+
+Switched to branch 'main'
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "modified three.txt in main"
+
+[main 26ff246] modified three.txt in main
+ 1 file changed, 1 insertion(+)
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+
+Modified three .txt in main branchuser@user1:~/Desktop/code/devops_lab/lab2$ git checkout edit_three
+Switched to branch 'edit_three'
+
+user@user1:~/Desktop/code/devops_lab/lab2$ cat three.txt
+
+modified three.txt using edit_three branchuser@user1:~/Desktop/code/devops_lab/lab2$ git checkout main
+Switched to branch 'main'
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git merge edit_three
+
+Auto-merging three.txt
+CONFLICT (content): Merge conflict in three.txt
+Automatic merge failed; fix conflicts and then commit the result.
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git add three.txt
+
+user@user1:~/Desktop/code/devops_lab/lab2$ git commit -m "modified three.txt by accepting changes from both branches "
+
+[main fc1e1ce] modified three.txt by accepting changes from both branches
+
+user@user1:~/Desktop/code/devops_lab/lab2$ 
